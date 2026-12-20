@@ -7,7 +7,8 @@
   <meta name="robots" content="noindex, follow">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="fonts.css?v=display1">
-  <link rel="stylesheet" href="styles.css?v=display1">
+  <link rel="stylesheet" href="styles.css?v=menu1">
+  <script src="menu.js" defer></script>
 </head>
 <body>
   <header class="site-header">
@@ -15,6 +16,22 @@
       <a class="brand-lockup" href="index.html" aria-label="MITFAHRT Startseite">
         <img class="brand-logo" src="assets/mitfahrt-straight-t.svg" width="191" height="28" alt="MITFAHRT">
       </a>
+      <button type="button" class="menu-toggle" aria-controls="main-nav" aria-expanded="false">
+        <span class="menu-label" data-i18n="menu_label">Menü</span>
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path class="menu-bars" d="M2 5h20M2 12h20M2 19h20"/>
+          <path class="menu-close" d="M4 4L20 20M4 20L20 4"/>
+        </svg>
+      </button>
+      <nav class="nav legal-nav" id="main-nav" aria-label="Hauptnavigation">
+        <a href="index.html">Startseite</a>
+        <a href="index.html#paket">Paket</a>
+        <a href="index.html#rolle">Rolle</a>
+        <a href="index.html#profil">Profil</a>
+        <a href="index.html#ablauf">Ablauf</a>
+        <a href="index.html#faq">Fragen</a>
+        <a href="index.html#anfrage">Kurzanfrage</a>
+      </nav>
       <div class="header-actions" style="margin-left:auto">
         <a class="btn btn-small btn-outline" href="index.html">Zurück zur Übersicht</a>
       </div>

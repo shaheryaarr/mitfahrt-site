@@ -25,7 +25,7 @@
   <link rel="preload" href="assets/fonts/MitfahrtDisplay-SemiBold.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/inter-400-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="fonts.css?v=display1">
-  <link rel="stylesheet" href="styles.css?v=display1">
+  <link rel="stylesheet" href="styles.css?v=menu1">
 
   <!-- Cookie-free analytics (optional): uncomment one of these once live, no consent banner needed.
   <script defer data-domain="mitfahrt.ch" src="https://plausible.io/js/script.js"></script>
@@ -81,6 +81,7 @@
   }
   </script>
   -->
+  <script src="menu.js" defer></script>
 </head>
 <body>
   <a class="skip" href="#main" data-i18n="skip">Zum Inhalt springen</a>
@@ -90,17 +91,26 @@
       <a class="brand-lockup" href="#top" aria-label="MITFAHRT Startseite">
         <img class="brand-logo" src="assets/mitfahrt-straight-t.svg" width="191" height="28" alt="MITFAHRT">
       </a>
-      <nav class="nav" aria-label="Hauptnavigation">
+      <button type="button" class="menu-toggle" aria-controls="main-nav" aria-expanded="false">
+        <span class="menu-label" data-i18n="menu_label">Menü</span>
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path class="menu-bars" d="M2 5h20M2 12h20M2 19h20"/>
+          <path class="menu-close" d="M4 4L20 20M4 20L20 4"/>
+        </svg>
+      </button>
+      <nav class="nav" id="main-nav" aria-label="Hauptnavigation">
         <a href="#paket" data-i18n="nav_package">Paket</a>
         <a href="#rolle" data-i18n="nav_role">Rolle</a>
+        <a class="mobile-link" href="#profil" data-i18n="nav_profile">Profil</a>
         <a href="#ablauf" data-i18n="nav_process">Ablauf</a>
         <a href="#faq" data-i18n="nav_faq">Fragen</a>
+        <a href="#anfrage" data-i18n="nav_form">Kurzanfrage</a>
       </nav>
       <div class="header-actions">
         <button class="lang-toggle" type="button" aria-label="Sprache wechseln / switch language">
           <span class="lang-de" aria-hidden="true">DE</span><span class="lang-sep" aria-hidden="true">/</span><span class="lang-en" aria-hidden="true">EN</span>
         </button>
-        <a class="btn btn-small btn-red" href="#anfrage" data-i18n="nav_cta">Jetzt anfragen</a>
+        <a class="btn btn-small btn-red js-whatsapp" href="whatsapp://send?phone=41783222929" data-track="header_whatsapp">WhatsApp</a>
       </div>
     </div>
   </header>
@@ -113,7 +123,7 @@
         <h1 class="hero-title" data-i18n="hero_title">Steig ein ins<span class="hero-line2"><span class="bar" aria-hidden="true"></span><em>Verkaufsteam.</em></span></h1>
         <p class="hero-lead" data-i18n="hero_lead">Festanstellung mit Fixlohn und Elektroauto. Du besuchst Geschäftskunden aus der Autobranche – keine Haustür, kein Strukturvertrieb.</p>
         <div class="hero-actions" id="hero-cta">
-          <a class="btn btn-red js-whatsapp" data-track="hero_whatsapp" href="mailto:jobs@mitfahrt.ch?subject=Aussendienst%20MITFAHRT" data-i18n="cta_whatsapp">Per WhatsApp schreiben</a>
+          <a class="btn btn-red js-whatsapp" data-track="hero_whatsapp" href="whatsapp://send?phone=41783222929" data-i18n="cta_whatsapp">Per WhatsApp schreiben</a>
           <a class="btn btn-outline js-email" data-track="hero_email" href="mailto:jobs@mitfahrt.ch?subject=Aussendienst%20MITFAHRT" data-i18n="cta_email">E-Mail senden</a>
         </div>
         <p class="hero-note" data-i18n="hero_note">Kein Lebenslauf nötig. Antwort innert 24 Stunden.</p>
@@ -178,7 +188,7 @@
     </section>
 
     <!-- PROFILE -->
-    <section class="section section-warm" aria-labelledby="profil-title">
+    <section class="section section-warm" id="profil" aria-labelledby="profil-title">
       <div class="container profile">
         <div>
           <p class="section-no red" data-i18n="prof_no">03 · Dein Profil</p>
@@ -278,7 +288,7 @@
             <button class="btn btn-outline" type="submit" value="email" data-i18n="f_send_mail">Per E-Mail senden</button>
           </div>
           <div class="form-ready" id="form-ready" hidden aria-live="polite">
-            <p class="form-ready-head" data-i18n="f_ready_head">Nachricht vorbereitet. Falls sich kein Programm geöffnet hat, kopiere den Text und schicke ihn an jobs@mitfahrt.ch:</p>
+            <p class="form-ready-head" data-i18n="f_ready_head">Nachricht vorbereitet. Falls sich keine App öffnet, kopiere den Text für WhatsApp (+41 78 322 29 29) oder E-Mail (jobs@mitfahrt.ch).</p>
             <pre class="form-ready-preview" id="form-ready-preview"></pre>
             <button class="btn btn-small btn-outline" type="button" id="copy-msg-btn" data-i18n="f_copy">Nachricht kopieren</button>
           </div>
@@ -334,6 +344,7 @@
       <address class="footer-contact">
         <span>Hertensteinstrasse 58</span>
         <span>6004 Luzern</span>
+        <a class="js-whatsapp" data-track="footer_whatsapp" href="whatsapp://send?phone=41783222929">WhatsApp +41 78 322 29 29</a>
         <a href="mailto:jobs@mitfahrt.ch" class="js-email" data-track="footer_email">jobs@mitfahrt.ch</a>
       </address>
       <div class="footer-legal-col">
@@ -351,9 +362,9 @@
   </footer>
 
   <div class="mobile-bar" id="mobile-bar">
-    <a class="btn btn-red js-whatsapp" data-track="mobile_bar_whatsapp" href="mailto:jobs@mitfahrt.ch?subject=Aussendienst%20MITFAHRT" data-i18n="cta_whatsapp">Per WhatsApp schreiben</a>
+    <a class="btn btn-red js-whatsapp" data-track="mobile_bar_whatsapp" href="whatsapp://send?phone=41783222929" data-i18n="cta_whatsapp">Per WhatsApp schreiben</a>
   </div>
 
-  <script src="script.js" defer></script>
+  <script src="script.js?v=app1" defer></script>
 </body>
 </html>

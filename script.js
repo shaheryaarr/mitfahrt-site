@@ -3,12 +3,11 @@
  * CONFIG:
  * - whatsappNumber: put the WhatsApp Business number in international
  *   format without "+" or spaces, e.g. '41791234567'.
- *   While it is empty, every WhatsApp button falls back to email.
  * - showPackageFigures: set to false if the client has not yet approved
  *   publishing exact salary/bonus numbers (switches to qualitative copy).
  * ------------------------------------------------------------------ */
 const CONFIG = {
-  whatsappNumber: '',
+  whatsappNumber: '41783222929',
   email: 'jobs@mitfahrt.ch',
   showPackageFigures: true,
 };
@@ -19,7 +18,9 @@ const EN = {
   nav_role: 'Role',
   nav_process: 'Process',
   nav_faq: 'FAQ',
-  nav_cta: 'Get in touch',
+  menu_label: 'Menu',
+  nav_profile: 'Profile',
+  nav_form: 'Quick enquiry',
   hero_kicker: 'Field sales · Lucerne &amp; Central Switzerland',
   hero_title: 'Join the<span class="hero-line2"><span class="bar" aria-hidden="true"></span><em>sales team.</em></span>',
   hero_lead: 'A permanent job with a fixed salary and an electric car. You visit business customers in the automotive trade. No door-to-door, no pyramid selling.',
@@ -92,7 +93,7 @@ const EN = {
   f_error: 'Please fill in your first name and region.',
   f_send_wa: 'Send via WhatsApp',
   f_send_mail: 'Send via email',
-  f_ready_head: 'Message prepared. If no app opened automatically, copy the text and send it to jobs@mitfahrt.ch:',
+  f_ready_head: 'Message prepared. If no app opens, copy the text for WhatsApp (+41 78 322 29 29) or email (jobs@mitfahrt.ch).',
   f_copy: 'Copy message',
   f_copied: 'Copied',
   faq_no: '06 · Questions',
@@ -185,7 +186,7 @@ const MESSAGES = {
 };
 
 function waLink(text) {
-  return `https://wa.me/${CONFIG.whatsappNumber}?text=${encodeURIComponent(text)}`;
+  return `whatsapp://send?phone=${CONFIG.whatsappNumber}&text=${encodeURIComponent(text)}`;
 }
 function mailLink(subject, body) {
   return `mailto:${CONFIG.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
@@ -195,8 +196,7 @@ function updateContactLinks() {
   const m = MESSAGES[state.lang];
   const simpleText = m.simple(state.utm);
   document.querySelectorAll('.js-whatsapp').forEach((a) => {
-    a.href = CONFIG.whatsappNumber ? waLink(simpleText) : mailLink(m.subject, simpleText);
-    if (CONFIG.whatsappNumber) { a.target = '_blank'; a.rel = 'noopener'; }
+    a.href = waLink(simpleText);
   });
   document.querySelectorAll('.js-email').forEach((a) => {
     a.href = mailLink(m.subject, simpleText);
@@ -260,7 +260,7 @@ function initForm() {
 
   form.addEventListener('submit', (event) => {
     event.preventDefault();
-    const channel = event.submitter?.value || 'email';
+    const channel = event.submitter?.value || 'whatsapp';
     const missing = [name, region].filter((i) => !i.value.trim());
     missing.forEach((i) => i.setAttribute('aria-invalid', 'true'));
     if (missing.length) {
@@ -292,11 +292,10 @@ function initForm() {
       ready.hidden = false;
     }
 
-    const usedChannel = (channel === 'whatsapp' && CONFIG.whatsappNumber) ? 'whatsapp' : 'email';
-    trackEvent('form_submit', { channel: usedChannel, utm: state.utm || 'direct' });
+    trackEvent('form_submit', { channel, utm: state.utm || 'direct' });
 
-    if (usedChannel === 'whatsapp') {
-      window.open(waLink(text), '_blank', 'noopener');
+    if (channel === 'whatsapp') {
+      window.location.href = waLink(text);
     } else {
       window.location.href = mailLink(m.subject, text);
     }
