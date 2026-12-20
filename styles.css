@@ -1,4 +1,4 @@
-/* MITFAHRT recruiting landing page. Brand Identity V3: Swiss Crimson, Carbon Ink, Newsprint, Playfair Display + Inter. */
+/* MITFAHRT recruiting landing page. Brand Identity V3: Swiss Crimson, Carbon Ink, Newsprint, Mitfahrt Display + Inter. */
 
 :root {
   --red: #C6231B;
@@ -16,7 +16,7 @@
   --red-on-ink: #E5554C;
   --focus: #C6231B;
 
-  --serif: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  --serif: 'Mitfahrt Display', Georgia, 'Times New Roman', serif;
   --sans: 'Inter', 'Helvetica Neue', Arial, sans-serif;
 
   --container: 1200px;
@@ -181,10 +181,10 @@ html[lang="en"] .lang-en { color: var(--red); }
 }
 .hero-title {
   font-family: var(--serif);
-  font-weight: 900;
-  font-size: clamp(42px, 5.4vw, 80px);
-  line-height: 1.02;
-  letter-spacing: -0.025em;
+  font-weight: 600;
+  font-size: clamp(42px, 5.4vw, 72px);
+  line-height: 1.08;
+  letter-spacing: -0.015em;
   overflow-wrap: break-word;
   min-width: 0;
 }
@@ -202,7 +202,7 @@ html[lang="en"] .lang-en { color: var(--red); }
   background: var(--red);
   margin-top: 0.12em;
 }
-.hero-line2 em { font-style: italic; font-weight: 900; }
+.hero-line2 em { font-style: normal; }
 .hero-lead {
   margin-top: 28px;
   max-width: 30em;
@@ -245,7 +245,7 @@ html[lang="en"] .lang-en { color: var(--red); }
   max-width: calc(100% - 56px);
 }
 .plate-kicker { font-size: 12px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--on-ink-muted); }
-.plate-title { font-family: var(--serif); font-style: italic; font-weight: 800; font-size: 19px; }
+.plate-title { font-family: var(--serif); font-weight: 600; font-size: 19px; }
 
 /* ---------- Shared section type ---------- */
 .section { padding-block: var(--section-y); }
@@ -261,16 +261,17 @@ html[lang="en"] .lang-en { color: var(--red); }
 .section-no.red { color: var(--red); }
 .h2 {
   font-family: var(--serif);
-  font-weight: 900;
+  font-weight: 600;
   font-size: clamp(30px, 3.6vw, 48px);
-  line-height: 1.08;
-  letter-spacing: -0.02em;
+  line-height: 1.14;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
   max-width: 18ch;
   overflow-wrap: break-word;
   min-width: 0;
 }
 .h2.on-ink { color: #fff; }
-.h3 { font-family: var(--serif); font-weight: 800; font-size: 24px; line-height: 1.2; }
+.h3 { font-family: var(--serif); font-weight: 600; font-size: 24px; line-height: 1.2; }
 .body-lg { margin-top: 20px; font-size: 18px; color: var(--graphite); max-width: 34em; }
 
 /* ---------- Package (ink band) ---------- */
@@ -295,8 +296,8 @@ html[lang="en"] .lang-en { color: var(--red); }
 }
 .figure-value {
   font-family: var(--serif);
-  font-weight: 900;
-  font-size: clamp(44px, 8.2vw, 112px);
+  font-weight: 600;
+  font-size: clamp(44px, 8.2vw, 98px);
   line-height: 0.96;
   letter-spacing: -0.03em;
   color: #fff;
@@ -559,7 +560,7 @@ html[lang="en"] .lang-en { color: var(--red); }
 }
 .legal-back:hover { text-decoration: underline; text-underline-offset: 4px; }
 .legal-body { margin-top: 36px; border-top: 1.5px solid var(--ink); padding-top: 28px; display: grid; gap: 28px; }
-.legal-block h2 { font-family: var(--serif); font-weight: 800; font-size: 24px; margin-bottom: 10px; }
+.legal-block h2 { font-family: var(--serif); font-weight: 600; font-size: 24px; margin-bottom: 10px; }
 .legal-block p { color: var(--graphite); margin-top: 8px; }
 .legal-todo {
   border-left: 3px solid var(--red);
