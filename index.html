@@ -88,21 +88,7 @@
   <header class="site-header">
     <div class="container header-inner">
       <a class="brand-lockup" href="#top" aria-label="MITFAHRT Startseite">
-        <svg class="brand-mark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1080" width="40" height="40" aria-hidden="true">
-          <rect width="1080" height="1080" fill="#C6231B"/>
-          <g transform="translate(495, 560) scale(0.76) skewX(-6) translate(-340, -296)">
-            <path d="M 38 0 L 210 0 L 348 342 L 492 0 L 642 0 L 642 592 L 502 592 L 502 184 L 350 538 L 318 538 L 154 176 L 154 592 L 38 592 Z" fill="#F6F2E9"/>
-            <rect x="0" y="0" width="234" height="24" fill="#F6F2E9"/>
-            <rect x="468" y="0" width="212" height="24" fill="#F6F2E9"/>
-            <rect x="0" y="568" width="196" height="24" fill="#F6F2E9"/>
-            <rect x="464" y="568" width="216" height="24" fill="#F6F2E9"/>
-          </g>
-          <g transform="translate(764, 244)">
-            <rect x="34" y="0" width="24" height="92" fill="#F6F2E9"/>
-            <rect x="0" y="34" width="92" height="24" fill="#F6F2E9"/>
-          </g>
-        </svg>
-        <span class="brand-word">MITFAHRT</span>
+        <img class="brand-logo" src="assets/logo-masthead.svg" width="216" height="40" alt="MITFAHRT">
       </a>
       <nav class="nav" aria-label="Hauptnavigation">
         <a href="#paket" data-i18n="nav_package">Paket</a>
@@ -251,6 +237,28 @@
             <label for="f-region" data-i18n="f_region">Wohnort oder Region</label>
             <input id="f-region" name="Region" type="text" autocomplete="address-level2" required>
           </div>
+          <fieldset class="field chip-field">
+            <legend data-i18n="f_licence">Führerausweis Kat. B</legend>
+            <div class="chip-group">
+              <label class="chip"><input type="radio" name="Ausweis" value="Ja"><span data-i18n="f_yes">Ja</span></label>
+              <label class="chip"><input type="radio" name="Ausweis" value="In Ausbildung / Nein"><span data-i18n="f_no">Nein / in Arbeit</span></label>
+            </div>
+          </fieldset>
+          <fieldset class="field chip-field">
+            <legend data-i18n="f_lang">Sprache</legend>
+            <div class="chip-group">
+              <label class="chip"><input type="radio" name="Sprache" value="Schweizerdeutsch"><span data-i18n="f_lang_ch">Schweizerdeutsch</span></label>
+              <label class="chip"><input type="radio" name="Sprache" value="Deutsch (fliessend)"><span data-i18n="f_lang_de">Deutsch (fliessend)</span></label>
+            </div>
+          </fieldset>
+          <fieldset class="field chip-field">
+            <legend data-i18n="f_start">Start möglich</legend>
+            <div class="chip-group">
+              <label class="chip"><input type="radio" name="Start" value="Sofort"><span data-i18n="f_start_0">Sofort</span></label>
+              <label class="chip"><input type="radio" name="Start" value="1–2 Monate"><span data-i18n="f_start_1">1–2 Monate</span></label>
+              <label class="chip"><input type="radio" name="Start" value="Nach Vereinbarung"><span data-i18n="f_start_2">Nach Vereinbarung</span></label>
+            </div>
+          </fieldset>
           <div class="field">
             <label for="f-exp" data-i18n="f_exp">Verkaufserfahrung</label>
             <select id="f-exp" name="Erfahrung">
@@ -319,21 +327,7 @@
     <div class="container footer-inner">
       <div class="footer-brand">
         <a class="brand-lockup brand-lockup-footer" href="#top" aria-label="MITFAHRT nach oben">
-          <svg class="brand-mark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1080" width="36" height="36" aria-hidden="true">
-            <rect width="1080" height="1080" fill="#C6231B"/>
-            <g transform="translate(495, 560) scale(0.76) skewX(-6) translate(-340, -296)">
-              <path d="M 38 0 L 210 0 L 348 342 L 492 0 L 642 0 L 642 592 L 502 592 L 502 184 L 350 538 L 318 538 L 154 176 L 154 592 L 38 592 Z" fill="#F6F2E9"/>
-              <rect x="0" y="0" width="234" height="24" fill="#F6F2E9"/>
-              <rect x="468" y="0" width="212" height="24" fill="#F6F2E9"/>
-              <rect x="0" y="568" width="196" height="24" fill="#F6F2E9"/>
-              <rect x="464" y="568" width="216" height="24" fill="#F6F2E9"/>
-            </g>
-            <g transform="translate(764, 244)">
-              <rect x="34" y="0" width="24" height="92" fill="#F6F2E9"/>
-              <rect x="0" y="34" width="92" height="24" fill="#F6F2E9"/>
-            </g>
-          </svg>
-          <span class="brand-word">MITFAHRT</span>
+          <img class="brand-logo-footer" src="assets/logo-ivory.svg" width="191" height="28" alt="MITFAHRT">
         </a>
         <p class="footer-claim" data-i18n="foot_claim">Verkauf im Aussendienst in der Schweiz.</p>
       </div>

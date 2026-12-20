@@ -72,6 +72,16 @@ const EN = {
   form_privacy: 'Your details go only to us and are used solely for this position.',
   f_name: 'First name',
   f_region: 'Town or region',
+  f_licence: 'Category B driving licence',
+  f_yes: 'Yes',
+  f_no: 'No / in progress',
+  f_lang: 'Language',
+  f_lang_ch: 'Swiss German',
+  f_lang_de: 'German (fluent)',
+  f_start: 'Available to start',
+  f_start_0: 'Immediately',
+  f_start_1: '1–2 months',
+  f_start_2: 'By agreement',
   f_exp: 'Sales experience',
   f_exp_0: 'None yet',
   f_exp_1: 'Under 2 years',
@@ -140,6 +150,9 @@ const MESSAGES = {
       '',
       `Vorname: ${d.name}`,
       `Region: ${d.region}`,
+      d.licence ? `Führerausweis Kat. B: ${d.licence}` : '',
+      d.language ? `Sprache: ${d.language}` : '',
+      d.start ? `Start: ${d.start}` : '',
       `Verkaufserfahrung: ${d.exp}`,
       d.note ? `\nKurz zu mir: ${d.note}` : '',
       d.utm ? `\nQuelle: ${d.utm}` : '',
@@ -159,6 +172,9 @@ const MESSAGES = {
       '',
       `First name: ${d.name}`,
       `Region: ${d.region}`,
+      d.licence ? `Driving licence (Cat. B): ${d.licence}` : '',
+      d.language ? `Language: ${d.language}` : '',
+      d.start ? `Start: ${d.start}` : '',
       `Sales experience: ${d.exp}`,
       d.note ? `\nAbout me: ${d.note}` : '',
       d.utm ? `\nSource: ${d.utm}` : '',
@@ -254,10 +270,18 @@ function initForm() {
     }
     error.hidden = true;
 
+    const getChipLabel = (fieldName) => {
+      const checked = form.querySelector(`input[name="${fieldName}"]:checked`);
+      return checked?.nextElementSibling?.textContent?.trim() || '';
+    };
+
     const m = MESSAGES[state.lang];
     const text = m.build({
       name: name.value.trim(),
       region: region.value.trim(),
+      licence: getChipLabel('Ausweis'),
+      language: getChipLabel('Sprache'),
+      start: getChipLabel('Start'),
       exp: exp.options[exp.selectedIndex].text,
       note: note.value.trim(),
       utm: state.utm,

@@ -109,27 +109,19 @@ ul, ol { list-style: none; }
 .brand-lockup {
   display: inline-flex;
   align-items: center;
-  gap: 12px;
   text-decoration: none;
-  color: var(--ink);
   flex: 0 0 auto;
 }
-.brand-mark {
+.brand-logo {
   display: block;
-  width: 40px;
   height: 40px;
-  flex: 0 0 auto;
+  width: auto;
 }
-.brand-word {
-  font-family: var(--sans);
-  font-weight: 800;
-  font-size: 20px;
-  letter-spacing: 0.045em;
-  line-height: 1;
-  color: var(--ink);
+.brand-logo-footer {
+  display: block;
+  height: 28px;
+  width: auto;
 }
-.brand-lockup-footer .brand-mark { width: 36px; height: 36px; }
-.brand-lockup-footer .brand-word { font-size: 18px; color: var(--on-ink); }
 
 .nav { display: flex; gap: 28px; margin-left: auto; }
 .nav a {
@@ -403,7 +395,43 @@ html[lang="en"] .lang-en { color: var(--red); }
   gap: 20px;
 }
 .field { display: grid; gap: 8px; }
-.field label { font-size: 15px; font-weight: 700; }
+.field label,
+.field legend { font-size: 15px; font-weight: 700; }
+.chip-field { border: 0; min-width: 0; }
+.chip-field legend { margin-bottom: 8px; }
+.chip-group { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { position: relative; display: inline-flex; cursor: pointer; }
+.chip input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  pointer-events: none;
+}
+.chip span {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 42px;
+  padding: 0 16px;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--ink);
+  background: var(--paper);
+  border: 1.5px solid var(--line-strong);
+  border-radius: 0;
+  user-select: none;
+  transition: background-color 140ms var(--ease), color 140ms var(--ease), border-color 140ms var(--ease);
+}
+.chip:hover span { border-color: var(--ink); background: #fff; }
+.chip input:checked + span {
+  background: var(--ink);
+  color: var(--on-ink);
+  border-color: var(--ink);
+  box-shadow: inset 3px 0 0 var(--red);
+}
+.chip input:focus-visible + span { outline: 2.5px solid var(--focus); outline-offset: 2px; }
 .optional { font-weight: 500; color: var(--graphite); }
 .field input,
 .field select,
@@ -564,8 +592,7 @@ html[lang="en"] .lang-en { color: var(--red); }
   body { font-size: 16px; padding-bottom: 88px; }
   :root { --header-h: 64px; }
   .header-actions .btn { display: none; }
-  .brand-mark { width: 34px; height: 34px; }
-  .brand-word { font-size: 18px; }
+  .brand-logo { height: 32px; }
   .hero-title { font-size: clamp(36px, 9.8vw, 48px); }
   .figure-value { font-size: clamp(44px, 12vw, 64px); }
   .hero-actions .btn { flex: 1 1 100%; }
