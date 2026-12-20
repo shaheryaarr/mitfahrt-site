@@ -7,8 +7,8 @@
   <meta name="robots" content="noindex, follow">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="fonts.css?v=display1">
-  <link rel="stylesheet" href="styles.css?v=plus1">
-  <script src="menu.js" defer></script>
+  <link rel="stylesheet" href="styles.css?v=fullscreen2">
+  <script src="menu.js?v=2" defer></script>
 </head>
 <body>
   <header class="site-header">
@@ -24,14 +24,19 @@
         </svg>
       </button>
       <nav class="nav legal-nav" id="main-nav" aria-label="Hauptnavigation">
-        <a href="index.html">Startseite</a>
-        <a href="index.html#paket">Paket</a>
-        <a href="index.html#rolle">Rolle</a>
-        <a href="index.html#profil">Profil</a>
-        <a href="index.html#ablauf">Ablauf</a>
-        <a href="index.html#faq">Fragen</a>
-        <a href="index.html#anfrage">Kurzanfrage</a>
-        <a class="btn btn-red mobile-link js-whatsapp" href="whatsapp://send?phone=41783222929" data-track="menu_whatsapp">Per WhatsApp schreiben</a>
+        <div class="menu-links">
+          <a href="index.html">Startseite</a>
+          <a href="index.html#paket">Paket</a>
+          <a href="index.html#rolle">Rolle</a>
+          <a href="index.html#profil">Profil</a>
+          <a href="index.html#ablauf">Ablauf</a>
+          <a href="index.html#faq">Fragen</a>
+          <a href="index.html#anfrage">Kurzanfrage</a>
+        </div>
+        <div class="menu-contact">
+          <a class="btn btn-red js-whatsapp" href="whatsapp://send?phone=41783222929" data-track="menu_whatsapp">Per WhatsApp schreiben</a>
+          <a class="btn btn-outline js-email" href="mailto:jobs@mitfahrt.ch" data-track="menu_email">E-Mail senden</a>
+        </div>
       </nav>
       <div class="header-actions" style="margin-left:auto">
         <a class="btn btn-small btn-outline" href="index.html">Zurück zur Übersicht</a>

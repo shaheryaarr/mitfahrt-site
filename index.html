@@ -25,7 +25,7 @@
   <link rel="preload" href="assets/fonts/MitfahrtDisplay-SemiBold.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/inter-400-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="fonts.css?v=display1">
-  <link rel="stylesheet" href="styles.css?v=plus1">
+  <link rel="stylesheet" href="styles.css?v=fullscreen2">
 
   <!-- Cookie-free analytics (optional): uncomment one of these once live, no consent banner needed.
   <script defer data-domain="mitfahrt.ch" src="https://plausible.io/js/script.js"></script>
@@ -81,7 +81,7 @@
   }
   </script>
   -->
-  <script src="menu.js" defer></script>
+  <script src="menu.js?v=2" defer></script>
 </head>
 <body>
   <a class="skip" href="#main" data-i18n="skip">Zum Inhalt springen</a>
@@ -99,13 +99,18 @@
         </svg>
       </button>
       <nav class="nav" id="main-nav" aria-label="Hauptnavigation">
-        <a href="#paket" data-i18n="nav_package">Paket</a>
-        <a href="#rolle" data-i18n="nav_role">Rolle</a>
-        <a class="mobile-link" href="#profil" data-i18n="nav_profile">Profil</a>
-        <a href="#ablauf" data-i18n="nav_process">Ablauf</a>
-        <a href="#faq" data-i18n="nav_faq">Fragen</a>
-        <a href="#anfrage" data-i18n="nav_form">Kurzanfrage</a>
-        <a class="btn btn-red mobile-link js-whatsapp" href="whatsapp://send?phone=41783222929" data-track="menu_whatsapp" data-i18n="cta_whatsapp">Per WhatsApp schreiben</a>
+        <div class="menu-links">
+          <a href="#paket" data-i18n="nav_package">Paket</a>
+          <a href="#rolle" data-i18n="nav_role">Rolle</a>
+          <a class="mobile-link" href="#profil" data-i18n="nav_profile">Profil</a>
+          <a href="#ablauf" data-i18n="nav_process">Ablauf</a>
+          <a href="#faq" data-i18n="nav_faq">Fragen</a>
+          <a href="#anfrage" data-i18n="nav_form">Kurzanfrage</a>
+        </div>
+        <div class="menu-contact">
+          <a class="btn btn-red js-whatsapp" href="whatsapp://send?phone=41783222929" data-track="menu_whatsapp" data-i18n="cta_whatsapp">Per WhatsApp schreiben</a>
+          <a class="btn btn-outline js-email" href="mailto:jobs@mitfahrt.ch" data-track="menu_email" data-i18n="cta_email">E-Mail senden</a>
+        </div>
       </nav>
       <div class="header-actions">
         <button class="lang-toggle" type="button" aria-label="Sprache wechseln / switch language">
