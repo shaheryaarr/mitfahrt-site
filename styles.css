@@ -91,7 +91,7 @@ ul, ol { list-style: none; }
 .btn-outline:hover { background: var(--ink); color: var(--on-ink); }
 .btn-small { min-height: 40px; padding: 0 16px; font-size: 14px; }
 
-/* ---------- Header & Original Brand Lockup ---------- */
+/* ---------- Header & MITFAHRT wordmark ---------- */
 .site-header {
   position: sticky;
   top: 0;
@@ -114,8 +114,10 @@ ul, ol { list-style: none; }
 }
 .brand-logo {
   display: block;
-  height: 40px;
-  width: auto;
+  width: 216px;
+  height: auto;
+  padding: 7px 12px;
+  background: var(--red);
 }
 .brand-logo-footer {
   display: block;
@@ -592,7 +594,8 @@ html[lang="en"] .lang-en { color: var(--red); }
   body { font-size: 16px; padding-bottom: 88px; }
   :root { --header-h: 64px; }
   .header-actions .btn { display: none; }
-  .brand-logo { height: 32px; }
+  .header-inner { gap: 12px; }
+  .brand-logo { width: min(52vw, 182px); padding: 6px 9px; }
   .hero-title { font-size: clamp(36px, 9.8vw, 48px); }
   .figure-value { font-size: clamp(44px, 12vw, 64px); }
   .hero-actions .btn { flex: 1 1 100%; }
