@@ -1,84 +1,99 @@
-/* MITFAHRT landing page behaviour.
+/* MITFAHRT.CH landing page behaviour.
  * ------------------------------------------------------------------
  * CONFIG:
- * - whatsappNumber: put the WhatsApp Business number in international
- *   format without "+" or spaces, e.g. '41791234567'.
- * - showPackageFigures: set to false if the client has not yet approved
- *   publishing exact salary/bonus numbers (switches to qualitative copy).
+ * - whatsappNumber: WhatsApp Business number in international format
+ *   without "+" or spaces, e.g. '41783222929'.
  * ------------------------------------------------------------------ */
 const CONFIG = {
   whatsappNumber: '41783222929',
   email: 'jobs@mitfahrt.ch',
-  showPackageFigures: true,
 };
 
 const EN = {
   skip: 'Skip to content',
-  nav_package: 'Package',
-  nav_role: 'Role',
+  nav_benefits: 'Benefits',
+  nav_focus: 'Focus',
+  nav_services: 'What we do',
   nav_process: 'Process',
   nav_faq: 'FAQ',
   menu_label: 'Menu',
-  nav_profile: 'Profile',
   nav_form: 'Quick enquiry',
-  hero_kicker: 'Field sales · Lucerne &amp; Central Switzerland',
-  hero_title: 'Join the<span class="hero-line2"><span class="bar" aria-hidden="true"></span><em>sales team.</em></span>',
-  hero_lead: 'A permanent job with a fixed salary and an electric car. You visit business customers in the automotive trade. No door-to-door, no pyramid selling.',
+  hero_kicker: 'Sales Recruiting · Putting sales careers in the fast lane',
+  hero_title: 'No passengers.<span class="hero-line2"><span class="bar" aria-hidden="true"></span><em>Only drivers.</em></span>',
+  hero_lead: 'Mitfahrt.ch connects sales talent and sales leaders with companies looking for high-performing sales professionals. Permanent roles with fixed income, company car, smartphone and individual benefits.',
   cta_whatsapp: 'Message us on WhatsApp',
   cta_email: 'Send an email',
-  hero_note: 'No CV needed. Reply within 24 hours.',
-  hero_plate_kicker: 'Personal first contact',
-  pkg_no: '01 · The package',
-  pkg_title: 'A package that rewards performance and gives security.',
-  pkg_fig_val: "CHF 4'000",
-  pkg_fig_label: 'Fixed base salary per month',
-  pkg_r1_t: 'Expenses',
-  pkg_r1_d: 'CHF 500 per month, on top of salary',
-  pkg_r2_t: 'Commission',
-  pkg_r2_d: '7 % of your contribution margin, paid quarterly',
-  pkg_r3_t: 'Quarterly bonus',
-  pkg_r3_d: 'An extra 7 % from 96 deals per quarter',
-  pkg_r4_t: 'Mobility',
-  pkg_r4_d: 'Electric car, private use included',
-  pkg_r5_t: 'Communication',
-  pkg_r5_d: 'Smartphone included',
-  pkg_foot: 'We discuss workload, territory and contract openly in the first conversation.',
-  role_no: '02 · The role',
-  role_title: 'You sell to businesses, not door to door.',
-  role_lead: 'You look after your own territory, plan your own appointments and talk to people who make decisions.',
-  role_r1_t: 'Garages &amp; dealerships',
-  role_r1_d: 'In-person visits with owners and workshop managers.',
-  role_r2_t: 'Dealers &amp; fleets',
-  role_r2_d: 'A clear B2B offer with simple price tiers and repeat orders.',
-  role_r3_t: 'Support from day one',
-  role_r3_d: 'Joint customer visits and weekly coaching.',
-  prof_no: '03 · Your profile',
-  prof_title: 'You find it easy to talk to people.',
-  prof_1: 'You speak fluent German, ideally Swiss German.',
-  prof_2: 'You hold a category B driving licence.',
-  prof_3: 'You like working independently and being on the road.',
-  prof_4: 'Sales experience is a plus. Career changers are welcome.',
-  prof_5: 'You like clear targets and seeing what you achieve.',
+  hero_note: 'No CV needed. Personal reply within 24 hours.',
+  hero_plate_kicker: 'Talent · Drive · Opportunity',
+  strip_1: 'Fixed income',
+  strip_2: 'Company car',
+  strip_3: 'Smartphone',
+  strip_4: 'Expenses &amp; benefits',
+  strip_5: 'Reply within 24h',
+  pkg_no: '01 · Benefits &amp; package',
+  pkg_title: 'Strong conditions — personal and individual.',
+  pkg_callout_title: 'No one-size-fits-all.',
+  pkg_callout_copy: 'Your package depends on your experience, role and potential. We discuss all details openly and directly in our first conversation.',
+  cta_package_wa: 'Ask about your package',
+  pkg_r1_t: 'Fixed income',
+  pkg_r1_d: 'Secure fixed salary in a permanent role — no commission-only model, no pyramid selling.',
+  pkg_r2_t: 'Company car',
+  pkg_r2_d: 'Modern company car included — depending on the role, also for private use.',
+  pkg_r3_t: 'Smartphone',
+  pkg_r3_d: 'Business smartphone included so you stay flexible on the road.',
+  pkg_r4_t: 'Expenses &amp; bonus',
+  pkg_r4_d: 'Fair expense allowance plus attractive performance commission and bonuses on top.',
+  pkg_r5_t: 'Development',
+  pkg_r5_d: 'Personal onboarding, coaching and genuine career progression in sales.',
+  pkg_foot: 'We discuss workload, territory and your individual package openly in the first conversation.',
+  focus_no: '02 · Who we are &amp; focus',
+  focus_title: 'We do more than match CVs to vacancies.',
+  focus_lead: 'Mitfahrt.ch is a specialist recruiting brand connecting sales talent with companies looking for high-performing sales professionals. We recognise sales potential, understand people and connect the right talent with the right business.',
+  focus_r1_t: 'Sales Talent',
+  focus_r1_d: 'Sales professionals, hunters, field sales specialists, account managers and ambitious career changers.',
+  focus_r2_t: 'Sales Leadership',
+  focus_r2_d: 'Team leaders, heads of sales and leaders who know how to develop sales teams and deliver results.',
+  focus_r3_t: 'For companies',
+  focus_r3_d: 'We work with businesses that need more than a CV — they need people who can persuade and close.',
+  srv_no: '03 · What we do',
+  srv_title: 'Putting sales careers in the fast lane.',
+  srv_lead: 'Because successful sales starts with people who can persuade, stay focused and make things happen. We bring people with drive together with the right opportunities.',
+  srv_1_t: 'Sales Talent Recruiting',
+  srv_1_d: 'Targeted search, direct outreach and placement of sales professionals who fit the role and the company.',
+  srv_2_t: 'Corporate Recruiting',
+  srv_2_d: 'Tailored recruiting mandates for businesses — from defining the hiring need to successful placement.',
+  srv_3_t: 'Mitfahrt Talent Community',
+  srv_3_d: 'A network where sales talent can showcase strengths, ambitions and career goals while discovering relevant opportunities.',
+  srv_4_t: 'Active Sourcing',
+  srv_4_d: 'Identifying and approaching qualified candidates, including professionals who are not actively looking for a new role.',
   proc_no: '04 · How it works',
   proc_title: 'Three steps to your first conversation.',
   proc_1_t: 'Send a short note',
-  proc_1_d: 'Via WhatsApp or email. A few sentences are enough.',
+  proc_1_d: 'Via WhatsApp or email. No CV needed — a few sentences are enough.',
   proc_2_t: '10-minute call',
-  proc_2_d: 'We get to know each other and answer your questions, including about the product.',
+  proc_2_d: 'We get to know your strengths and talk openly about which opportunities fit you.',
   proc_3_t: 'Meet in person',
-  proc_3_d: 'In Lucerne at Hertensteinstrasse 58 or in your region.',
+  proc_3_d: 'In Lucerne at Hertensteinstrasse 58 or directly in your region.',
+  man_no: 'What we believe · Talent. Drive. Opportunity.',
+  man_title: 'No passengers.<span class="manifesto-accent"> Only drivers.</span>',
+  man_lead: 'We believe in personality, ambition and the confidence to take opportunities. Ready to take the wheel? Message us in 60 seconds — we reply personally within 24 hours.',
+  cta_manifesto_wa: 'Start on WhatsApp now',
+  cta_manifesto_form: 'Fill out quick enquiry',
   form_no: '05 · Quick enquiry',
   form_title: 'Enquire in one minute.',
-  form_lead: 'We turn your answers into a message. You send it via WhatsApp or email.',
-  form_privacy: 'Your details go only to us and are used solely for this position.',
+  form_lead: 'We turn your answers into a message. You send it directly via WhatsApp or email — no portals and no CV required.',
+  form_privacy: 'Your details go only to us and are used solely to process your enquiry.',
   f_name: 'First name',
   f_region: 'Town or region',
-  f_licence: 'Category B driving licence',
-  f_yes: 'Yes',
-  f_no: 'No / in progress',
+  f_track: 'Your focus',
+  f_track_talent: 'Sales Talent',
+  f_track_lead: 'Sales Leadership',
+  f_track_changer: 'Career changer',
+  f_track_company: 'Company (hiring)',
   f_lang: 'Language',
   f_lang_ch: 'Swiss German',
   f_lang_de: 'German (fluent)',
+  f_lang_en: 'English',
   f_start: 'Available to start',
   f_start_0: 'Immediately',
   f_start_1: '1–2 months',
@@ -97,21 +112,21 @@ const EN = {
   f_copy: 'Copy message',
   f_copied: 'Copied',
   faq_no: '06 · Questions',
-  faq_title: 'What applicants often ask us.',
-  faq_1_q: 'Is this pyramid selling or commission only?',
-  faq_1_a: 'No. It is a permanent job with a fixed salary, expenses and a company car. Commission comes on top.',
-  faq_2_q: 'What exactly will I sell?',
-  faq_2_a: 'A Swiss product for business customers in the automotive trade. We show you every detail openly in the first conversation.',
+  faq_title: 'What candidates often ask us.',
+  faq_1_q: 'Why are there no salary numbers on this page?',
+  faq_1_a: 'Because compensation is personal and individual. Fixed income, expenses, company car, smartphone and performance benefits depend on your experience and the specific role — we discuss everything openly in our first conversation.',
+  faq_2_q: 'Is this pyramid selling or commission only?',
+  faq_2_a: 'No. We place candidates into serious permanent roles with a fixed salary, company car, smartphone and clear benefits. Performance commissions come on top.',
   faq_3_q: 'Do I need sales experience?',
-  faq_3_a: 'It helps but is not required. Enjoying conversations, independence and persistence matter more. We join you on customer visits at the start.',
+  faq_3_a: 'Experience in field sales, account management or leadership helps, but is not required. Ambitious career changers with drive and persuasion skills are very welcome.',
   faq_4_q: 'Do I have to send a CV?',
-  faq_4_a: 'Not for the first contact. A short message is enough. We only need documents later.',
-  faq_5_q: 'Where will I work?',
-  faq_5_a: 'On the road with customers in your territory. We are based in Lucerne. We agree on exact territories in the conversation.',
+  faq_4_a: 'Not for the first contact. A short message is completely enough. We only need documents later.',
+  faq_5_q: 'Who does Mitfahrt.ch work with?',
+  faq_5_a: 'We work with companies that need people who can truly sell — and we support sales talent and sales leaders across Switzerland.',
   faq_6_q: 'How quickly will I hear back?',
   faq_6_a: 'Usually within 24 hours, personally and never automated.',
-  foot_claim: 'Field sales in Switzerland.',
-  foot_privacy: 'If you contact us via WhatsApp, email or the quick enquiry, we use your details solely to process your application. This page sets no tracking cookies; all fonts are self-hosted.',
+  foot_claim: 'Putting sales careers in the fast lane. Talent. Drive. Opportunity.',
+  foot_privacy: 'If you contact us via WhatsApp, email or the quick enquiry, we use your details solely to process your enquiry. This page sets no tracking cookies; all fonts are self-hosted.',
   foot_imprint: 'Imprint',
   foot_privacy_link: 'Privacy',
 };
@@ -140,40 +155,40 @@ function trackEvent(name, props) {
 
 const MESSAGES = {
   de: {
-    subject: 'Kurzanfrage Aussendienst MITFAHRT',
+    subject: 'Kurzanfrage MITFAHRT.CH',
     simple: (utm) => {
-      const base = 'Grüezi MITFAHRT-Team, ich interessiere mich für die Stelle im Aussendienst. Können wir kurz telefonieren?';
+      const base = 'Grüezi MITFAHRT-Team, ich interessiere mich für eine Sales-Karriere über Mitfahrt.ch. Können wir kurz sprechen?';
       return utm ? `${base}\n(Quelle: ${utm})` : base;
     },
     build: (d) => [
       'Grüezi MITFAHRT-Team,',
-      'ich interessiere mich für die Stelle im Aussendienst.',
+      'ich interessiere mich für eine Zusammenarbeit mit Mitfahrt.ch.',
       '',
       `Vorname: ${d.name}`,
       `Region: ${d.region}`,
-      d.licence ? `Führerausweis Kat. B: ${d.licence}` : '',
+      d.focus ? `Fokus: ${d.focus}` : '',
       d.language ? `Sprache: ${d.language}` : '',
       d.start ? `Start: ${d.start}` : '',
       `Verkaufserfahrung: ${d.exp}`,
       d.note ? `\nKurz zu mir: ${d.note}` : '',
       d.utm ? `\nQuelle: ${d.utm}` : '',
       '',
-      'Ich freue mich auf ein kurzes Telefonat.',
+      'Ich freue mich auf ein kurzes Gespräch.',
     ].filter((l, i, a) => !(l === '' && a[i - 1] === '')).join('\n'),
   },
   en: {
-    subject: 'Field sales enquiry MITFAHRT',
+    subject: 'Enquiry MITFAHRT.CH',
     simple: (utm) => {
-      const base = 'Hello MITFAHRT team, I am interested in the field sales position. Could we have a short call?';
+      const base = 'Hello MITFAHRT team, I am interested in sales career opportunities via Mitfahrt.ch. Could we have a short call?';
       return utm ? `${base}\n(Source: ${utm})` : base;
     },
     build: (d) => [
       'Hello MITFAHRT team,',
-      'I am interested in the field sales position.',
+      'I am interested in connecting with Mitfahrt.ch.',
       '',
       `First name: ${d.name}`,
       `Region: ${d.region}`,
-      d.licence ? `Driving licence (Cat. B): ${d.licence}` : '',
+      d.focus ? `Focus: ${d.focus}` : '',
       d.language ? `Language: ${d.language}` : '',
       d.start ? `Start: ${d.start}` : '',
       `Sales experience: ${d.exp}`,
@@ -203,15 +218,6 @@ function updateContactLinks() {
   });
 }
 
-function applyPackageMode() {
-  if (CONFIG.showPackageFigures) return;
-  const fig = document.querySelector('[data-pkg-figure]');
-  if (fig) fig.hidden = true;
-  document.querySelectorAll('[data-qual-de]').forEach((el) => {
-    el.innerHTML = state.lang === 'en' ? el.dataset.qualEn : el.dataset.qualDe;
-  });
-}
-
 function applyLanguage(lang) {
   state.lang = lang;
   document.documentElement.lang = lang === 'en' ? 'en' : 'de-CH';
@@ -220,7 +226,6 @@ function applyLanguage(lang) {
     const key = el.dataset.i18n;
     el.innerHTML = lang === 'en' && EN[key] ? EN[key] : el.dataset.de;
   });
-  applyPackageMode();
   updateContactLinks();
   try { localStorage.setItem('mitfahrt-lang', lang); } catch (e) { /* storage blocked */ }
 }
@@ -229,10 +234,7 @@ function initLanguage() {
   let saved = 'de';
   try { saved = localStorage.getItem('mitfahrt-lang') || 'de'; } catch (e) { /* ignore */ }
   if (saved === 'en') applyLanguage('en');
-  else {
-    applyPackageMode();
-    updateContactLinks();
-  }
+  else updateContactLinks();
   document.querySelector('.lang-toggle')?.addEventListener('click', () => {
     const next = state.lang === 'en' ? 'de' : 'en';
     applyLanguage(next);
@@ -279,7 +281,7 @@ function initForm() {
     const text = m.build({
       name: name.value.trim(),
       region: region.value.trim(),
-      licence: getChipLabel('Ausweis'),
+      focus: getChipLabel('Fokus'),
       language: getChipLabel('Sprache'),
       start: getChipLabel('Start'),
       exp: exp.options[exp.selectedIndex].text,

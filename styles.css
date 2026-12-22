@@ -117,6 +117,8 @@ ul, ol { list-style: none; }
 .btn-red:hover { background: var(--red-deep); border-color: var(--red-deep); }
 .btn-outline { background: transparent; color: var(--ink); border-color: var(--ink); }
 .btn-outline:hover { background: var(--ink); color: var(--on-ink); }
+.btn-outline-ink { background: transparent; color: var(--on-ink); border-color: var(--on-ink); }
+.btn-outline-ink:hover { background: var(--on-ink); color: var(--ink); }
 .btn-small { min-height: 40px; padding: 0 16px; font-size: var(--text-caption); }
 
 /* ---------- Header & MITFAHRT wordmark ---------- */
@@ -305,6 +307,41 @@ h1, h2, h3, h4, h5, h6 { text-transform: uppercase; overflow-wrap: anywhere; }
 .h3 { font-family: var(--serif); font-weight: 600; font-size: var(--text-subheading); line-height: 1.2; }
 .body-lg { margin-top: 20px; font-size: var(--text-lead); color: var(--graphite); max-width: 34em; }
 
+/* ---------- Benefit strip (1-second eyecatcher) ---------- */
+.perk-strip {
+  background: var(--paper-warm);
+  border-bottom: 1.5px solid var(--ink);
+}
+.perk-strip-list {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.perk-strip-list li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 18px 20px;
+  font-size: var(--text-label);
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink);
+  white-space: nowrap;
+  border-right: 1px solid var(--line);
+  flex: 1 1 auto;
+  justify-content: center;
+}
+.perk-strip-list li:first-child { padding-left: 0; justify-content: flex-start; }
+.perk-strip-list li:last-child { border-right: 0; padding-right: 0; justify-content: flex-end; }
+.perk-strip-list li::before {
+  content: "";
+  flex: 0 0 auto;
+  width: 10px;
+  height: 3px;
+  background: var(--red);
+}
+
 /* ---------- Package (ink band) ---------- */
 .band-ink {
   background: var(--ink);
@@ -316,26 +353,36 @@ h1, h2, h3, h4, h5, h6 { text-transform: uppercase; overflow-wrap: anywhere; }
   display: grid;
   grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
   gap: clamp(40px, 6vw, 96px);
-  align-items: end;
+  align-items: start;
 }
-.package-figure {
-  margin-top: 44px;
-  padding-top: 24px;
-  border-top: 1px solid var(--on-ink-line);
-  display: flex;
-  flex-direction: column;
+.package-callout {
+  margin-top: 36px;
+  padding: 26px 26px 28px;
+  background: rgba(246, 242, 233, 0.04);
+  border: 1px solid var(--on-ink-line);
+  border-left: 4px solid var(--red);
+  display: grid;
+  gap: 12px;
 }
-.figure-value {
+.callout-headline {
   font-family: var(--serif);
   font-weight: 600;
-  font-size: clamp(2.75rem, 6.8vw, 5.5rem);
-  line-height: 1.08;
-  font-variant-numeric: tabular-nums;
-  letter-spacing: -0.03em;
+  font-size: clamp(1.375rem, 1.15rem + 0.9vw, 1.875rem);
+  line-height: 1.15;
+  text-transform: uppercase;
   color: #fff;
-  white-space: nowrap;
 }
-.figure-label { margin-top: 10px; font-size: var(--text-lead); font-weight: 600; color: var(--on-ink-muted); }
+.callout-copy {
+  font-size: var(--text-ui);
+  color: var(--on-ink-muted);
+  line-height: 1.55;
+}
+.callout-actions {
+  margin-top: 8px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
 
 .package-list { border-top: 1.5px solid var(--on-ink); }
 .pkg-row {
@@ -395,6 +442,30 @@ h1, h2, h3, h4, h5, h6 { text-transform: uppercase; overflow-wrap: anywhere; }
   background: var(--red);
 }
 
+/* ---------- Services (4 Pillars) ---------- */
+.section-intro {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  gap: clamp(24px, 5vw, 80px);
+  align-items: end;
+}
+.section-intro .body-lg { margin-top: 0; }
+.services-grid {
+  margin-top: 48px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+.service-card {
+  border-top: 4px solid var(--ink);
+  background: var(--card);
+  border-inline: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  padding: 28px 28px 32px;
+}
+.service-card:first-child { border-top-color: var(--red); }
+.service-card p { margin-top: 12px; color: var(--graphite); }
+
 /* ---------- Steps ---------- */
 .steps {
   margin-top: 48px;
@@ -412,6 +483,47 @@ h1, h2, h3, h4, h5, h6 { text-transform: uppercase; overflow-wrap: anywhere; }
 .step:first-child { border-top-color: var(--red); }
 .step-no { display: block; font-size: var(--text-caption); font-weight: 800; color: var(--red); margin-bottom: 18px; }
 .step p { margin-top: 10px; color: var(--graphite); }
+
+/* ---------- Manifesto Eyecatcher Band ---------- */
+.manifesto-band {
+  background: var(--ink);
+  color: var(--on-ink);
+  border-top: 4px solid var(--red);
+  border-bottom: 1.5px solid var(--ink);
+  padding-block: clamp(56px, 7vw, 96px);
+}
+.manifesto-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
+  gap: clamp(32px, 5vw, 72px);
+  align-items: center;
+}
+.manifesto-title {
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: clamp(2.125rem, 1.3rem + 2.7vw, 3.625rem);
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  color: #fff;
+}
+.manifesto-accent {
+  color: var(--red-on-ink);
+  display: inline-block;
+}
+.manifesto-lead {
+  margin-top: 20px;
+  font-size: var(--text-lead);
+  color: var(--on-ink-muted);
+  max-width: 38em;
+}
+.manifesto-actions {
+  display: grid;
+  gap: 12px;
+  justify-self: end;
+  width: 100%;
+  max-width: 340px;
+}
+.manifesto-actions .btn { width: 100%; }
 
 /* ---------- Enquiry ---------- */
 .enquiry {
@@ -693,10 +805,15 @@ h1, h2, h3, h4, h5, h6 { text-transform: uppercase; overflow-wrap: anywhere; }
   .hero { grid-template-columns: minmax(0, 1fr); min-height: 0; }
   .hero-copy { padding: 44px var(--gutter) 48px; }
   .hero-photo { border-left: 0; border-top: 1.5px solid var(--ink); aspect-ratio: 4 / 3; }
-  .package, .role, .profile, .enquiry, .faq { grid-template-columns: minmax(0, 1fr); }
+  .perk-strip-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .perk-strip-list li { padding: 13px 8px; gap: 7px; font-size: 0.75rem; letter-spacing: 0.04em; border-right: 0; border-bottom: 1px solid var(--line); justify-content: flex-start; white-space: normal; }
+  .perk-strip-list li:first-child { padding-left: 8px; }
+  .perk-strip-list li:last-child { grid-column: 1 / -1; border-bottom: 0; padding-right: 8px; justify-content: flex-start; }
+  .package, .role, .profile, .enquiry, .faq, .section-intro, .manifesto-inner { grid-template-columns: minmax(0, 1fr); }
   .package { align-items: start; }
   .role-photo { aspect-ratio: 4 / 3; }
-  .steps { grid-template-columns: minmax(0, 1fr); }
+  .services-grid, .steps { grid-template-columns: minmax(0, 1fr); }
+  .manifesto-actions { justify-self: start; max-width: none; }
   .footer-inner { grid-template-columns: minmax(0, 1fr); }
 }
 
